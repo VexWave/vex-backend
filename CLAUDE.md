@@ -5,7 +5,7 @@ anything discoverable by reading the code is left to the code.
 
 ## Drizzle ORM is a prerelease v1
 
-`drizzle-orm@1.0.0-rc.4` / `drizzle-kit@1.0.0-rc.4`. The API changed
+`drizzle-orm@1.0.0-rc.6` / `drizzle-kit@1.0.0-rc.6`. The API changed
 fundamentally from v0.x, so do not write DB code from recollection — check
 `node_modules/drizzle-orm/*.d.ts` or the v1 docs first. `extras` in particular
 is an object of `key -> (table, { sql }) => SQLWrapper`, not the single-callback
