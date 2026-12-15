@@ -1,4 +1,4 @@
-import { and, eq, exists, sql } from "drizzle-orm";
+import { and, eq, exists, inArray, isNull, sql } from "drizzle-orm";
 import type { FastifyRequest } from "fastify";
 import { getUserIdFromToken } from "./auth";
 import { db } from "./db";
@@ -358,6 +358,14 @@ export class UserManager {
             position,
           })),
         );
+        await tx
+          .delete(playlistSuggestion)
+          .where(
+            and(
+              inArray(playlistSuggestion.trackId, trackIds),
+              isNull(playlistSuggestion.dismissedAt),
+            ),
+          );
       }
       return created.id;
     });
@@ -406,6 +414,14 @@ export class UserManager {
               position,
             })),
           );
+          await tx
+            .delete(playlistSuggestion)
+            .where(
+              and(
+                inArray(playlistSuggestion.trackId, trackIds),
+                isNull(playlistSuggestion.dismissedAt),
+              ),
+            );
         }
       }
     });
