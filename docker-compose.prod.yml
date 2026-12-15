@@ -27,3 +27,9 @@ services:
       # POLL_SECONDS: "60"
       # WORKERS: ""
       # WORKER_MEM_MB: "1024"
+      # LOG_LEVEL: "INFO"
+    volumes:
+      - analyser-logs:/logs
+
+volumes:
+  analyser-logs:

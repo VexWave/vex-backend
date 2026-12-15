@@ -38,13 +38,14 @@ docker compose up -d
 docker compose exec app bun run cli     # create the first account
 ```
 
-| Command                                       | What it does                    |
-| --------------------------------------------- | ------------------------------- |
-| `docker compose logs -f app`                  | Follow the request log          |
-| `docker compose logs -f analyser`             | Follow what the analyser embeds |
-| `docker compose exec app bun run cli`         | Admin CLI on the running server |
-| `docker compose pull && docker compose up -d` | Update to the latest image      |
-| `docker compose exec app bun run health`      | Check health                    |
+| Command                                                   | What it does                                  |
+| --------------------------------------------------------- | --------------------------------------------- |
+| `docker compose logs -f app`                              | Follow the request log                        |
+| `docker compose logs -f analyser`                         | Follow what the analyser embeds               |
+| `docker compose exec analyser tail -f /logs/analyser.log` | The analyser's log file, kept across restarts |
+| `docker compose exec app bun run cli`                     | Admin CLI on the running server               |
+| `docker compose pull && docker compose up -d`             | Update to the latest image                    |
+| `docker compose exec app bun run health`                  | Check health                                  |
 
 ## Configuration
 
