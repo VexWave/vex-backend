@@ -1,9 +1,11 @@
+x-database-url: &database-url "postgres://user:pass@host:5432/vexwave"
+
 services:
   app:
     image: ghcr.io/vexwave/vex-backend:latest
     restart: unless-stopped
     environment:
-      DATABASE_URL: "postgres://user:pass@host:5432/vexwave"
+      DATABASE_URL: *database-url
       # Optional, at their defaults. Uncomment to change one.
       # PORT: "3700"
       # TRUST_PROXY: "false"
@@ -12,3 +14,16 @@ services:
     ports:
       # To expose to the whole network, set to 0.0.0.0.
       - "127.0.0.1:3700:3700"
+
+  analyser:
+    image: ghcr.io/vexwave/vex-analyser:latest
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: *database-url
+      # Optional, at their defaults. Uncomment to change one.
+      # POLL_SECONDS: "60"
+      # WORKERS: ""
+      # WORKER_MEM_MB: "1024"

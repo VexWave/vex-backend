@@ -26,6 +26,11 @@ bun run cli
 
 ## Docker
 
+The compose file runs the server and
+[vex-analyser](https://github.com/VexWave/vex-analyser), which suggests
+playlists for tracks in none. The analyser waits until the server is healthy,
+which is once it has applied the schema.
+
 ```sh
 curl -o docker-compose.yml https://raw.githubusercontent.com/VexWave/vex-backend/main/docker-compose.prod.yml
 nano docker-compose.yml                 # configuration
@@ -36,6 +41,7 @@ docker compose exec app bun run cli     # create the first account
 | Command                                       | What it does                    |
 | --------------------------------------------- | ------------------------------- |
 | `docker compose logs -f app`                  | Follow the request log          |
+| `docker compose logs -f analyser`             | Follow what the analyser embeds |
 | `docker compose exec app bun run cli`         | Admin CLI on the running server |
 | `docker compose pull && docker compose up -d` | Update to the latest image      |
 | `docker compose exec app bun run health`      | Check health                    |
@@ -49,6 +55,8 @@ docker compose exec app bun run cli     # create the first account
 | `TRUST_PROXY`         | `false`     | Take the caller's address from `X-Forwarded-For`. Only behind a proxy you control; otherwise anyone can forge it and walk past the rate limits. |
 | `IMAGE_CACHE_BYTES`   | `134217728` | Memory budget for the served-image cache. `0` serves every image from the database.                                                             |
 | `DISCORD_WEBHOOK_URL` | _(off)_     | Webhook that notable events are mirrored to. Treat it as a secret.                                                                              |
+
+The analyser's variables are in [its README](https://github.com/VexWave/vex-analyser#configuration).
 
 ## Scripts
 
