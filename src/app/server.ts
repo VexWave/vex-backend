@@ -32,6 +32,7 @@ import { postPlaylist } from "./endpoints/postPlaylist";
 import { editPlaylist } from "./endpoints/editPlaylist";
 import { deletePlaylist } from "./endpoints/deletePlaylist";
 import { getPlaylistImage } from "./endpoints/getPlaylistImage";
+import { dismissSuggestion } from "./endpoints/dismissSuggestion";
 
 const app = Fastify({
   // Backstop only: `limitRouteBodies` gives each route its own ceiling, and
@@ -66,6 +67,7 @@ const router = s.router(ApiContract, {
   editPlaylist,
   deletePlaylist,
   getPlaylistImage,
+  dismissSuggestion,
 });
 
 // Registered on the root instance before the router: ts-rest sets its own

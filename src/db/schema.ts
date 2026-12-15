@@ -7,6 +7,7 @@ import {
   text,
   uuid,
   primaryKey,
+  real,
   unique,
 } from "drizzle-orm/pg-core";
 
@@ -48,6 +49,9 @@ export const track = pgTable("track", {
   data: bytea("data").notNull(),
   cover: bytea("cover"),
   coverHash: imageHashOf("cover"),
+  // Written by vex-analyser.
+  embedding: real("embedding").array(),
+  embeddingModel: text("embedding_model"),
   userId: integer("user_id")
     .notNull()
     .references(() => user.id, { onDelete: "cascade" }),
@@ -101,6 +105,24 @@ export const playlistTrack = pgTable(
     primaryKey({ columns: [t.playlistId, t.position] }),
     unique().on(t.playlistId, t.trackId),
   ],
+);
+
+// Written by vex-analyser.
+export const playlistSuggestion = pgTable(
+  "playlist_suggestion",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    trackId: uuid("track_id")
+      .notNull()
+      .references(() => track.id, { onDelete: "cascade" }),
+    playlistId: integer("playlist_id")
+      .notNull()
+      .references(() => playlist.id, { onDelete: "cascade" }),
+    score: real("score").notNull(),
+    dismissedAt: timestamp("dismissed_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [unique().on(t.trackId, t.playlistId)],
 );
 
 // Every `user_id` cascades from here, and the junction tables cascade in turn,

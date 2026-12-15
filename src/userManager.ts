@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, exists, sql } from "drizzle-orm";
 import type { FastifyRequest } from "fastify";
 import { getUserIdFromToken } from "./auth";
 import { db } from "./db";
@@ -6,6 +6,7 @@ import {
   artist,
   artistToTrack,
   playlist,
+  playlistSuggestion,
   playlistTrack,
   track,
 } from "./db/schema";
@@ -105,6 +106,16 @@ export class UserManager {
               columns: { trackId: true },
               orderBy: { position: "asc" },
             },
+            // Hides a suggestion once its track is placed, before the analyser's next poll.
+            suggestions: {
+              columns: { id: true, trackId: true, playlistId: true },
+              where: {
+                dismissedAt: { isNull: true },
+                RAW: (t) =>
+                  sql`not exists (select 1 from ${playlistTrack} where ${playlistTrack.trackId} = ${t.trackId})`,
+              },
+              orderBy: { id: "asc" },
+            },
           },
           orderBy: { id: "asc" },
         },
@@ -114,6 +125,7 @@ export class UserManager {
       tracks: row?.tracks.map(toTrack) ?? [],
       artists: row?.artists.map(toArtist) ?? [],
       playlists: row?.playlists.map(toPlaylist) ?? [],
+      suggestions: row?.playlists.flatMap((p) => p.suggestions) ?? [],
     };
   }
 
@@ -428,6 +440,32 @@ export class UserManager {
       orderBy: { id: "asc" },
     });
     return rows.map(toPlaylist);
+  }
+
+  // --- Suggestions ---
+
+  async dismissSuggestion(id: string): Promise<boolean> {
+    const dismissed = await db
+      .update(playlistSuggestion)
+      .set({ dismissedAt: new Date() })
+      .where(
+        and(
+          eq(playlistSuggestion.id, id),
+          exists(
+            db
+              .select({ id: playlist.id })
+              .from(playlist)
+              .where(
+                and(
+                  eq(playlist.id, playlistSuggestion.playlistId),
+                  eq(playlist.userId, this.userId),
+                ),
+              ),
+          ),
+        ),
+      )
+      .returning({ id: playlistSuggestion.id });
+    return dismissed.length > 0;
   }
 
   // --- Ownership helpers ---
