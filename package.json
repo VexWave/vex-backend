@@ -30,7 +30,7 @@
     "@ts-rest/core": "3.53.0-rc.1",
     "@ts-rest/fastify": "3.53.0-rc.1",
     "drizzle-orm": "1.0.0-rc.6",
-    "fastify": "^5.12.9",
+    "fastify": "^5.12.10",
     "postgres": "^4.3.0",
     "zod": "^4.6.7"
   }
