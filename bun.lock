@@ -5,13 +5,13 @@
     "": {
       "name": "player-backend",
       "dependencies": {
-        "@clack/prompts": "^1.9.0",
-        "@fastify/compress": "^9.4.2",
+        "@clack/prompts": "^1.9.1",
+        "@fastify/compress": "^9.4.3",
         "@ts-rest/core": "3.53.0-rc.1",
         "@ts-rest/fastify": "3.53.0-rc.1",
         "drizzle-orm": "1.0.0-rc.6",
         "fastify": "^5.12.10",
-        "postgres": "^4.3.0",
+        "postgres": "^4.4.0",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -25,15 +25,15 @@
     },
   },
   "packages": {
-    "@clack/core": ["@clack/core@1.6.0", "", { "dependencies": { "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA=="],
+    "@clack/core": ["@clack/core@1.6.1", "", { "dependencies": { "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-/bJEvzXcgWuN0epIL1CEnGArWZFRa4wtLYKwI+yQzt/61sJUA6kpsF+Aj+bRIExVgmPBY5vC7ewMQGjMs+sKUg=="],
 
-    "@clack/prompts": ["@clack/prompts@1.9.0", "", { "dependencies": { "@clack/core": "1.6.0", "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ=="],
+    "@clack/prompts": ["@clack/prompts@1.9.1", "", { "dependencies": { "@clack/core": "1.6.1", "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-5eV7ldegYWfCsRp0N0Bb0UnK2N8hTZsxb9KfidjIGPHb1Q6boPAV2IIHtytHPltB3DFlmCJ/LtYT6iesjSiaGg=="],
 
     "@fastify/accept-negotiator": ["@fastify/accept-negotiator@2.1.2", "", {}, "sha512-LV7MZqTwXTEt3GxBT6BU8ACztWnv++hSkMEsP3usIHiI0tA4F5EO4THhDCOr5J/ginM9DCnLCmZ6u3JLA9x8Iw=="],
 
     "@fastify/ajv-compiler": ["@fastify/ajv-compiler@4.0.7", "", { "dependencies": { "ajv": "^8.12.0", "ajv-formats": "^3.0.1", "fast-uri": "^4.0.0" } }, "sha512-VP0yIfwlc1ohj733keYDqyHm1VWeP9VQxYomunhr90jkC4aNNibbkrRiaNgPgqj1ORxUenILR4qzA/ppYBNAtQ=="],
 
-    "@fastify/compress": ["@fastify/compress@9.4.2", "", { "dependencies": { "@fastify/accept-negotiator": "^2.0.0", "fastify-plugin": "^6.0.0", "mime-db": "^1.52.0" } }, "sha512-jPL7ibSB/DUAnGvO0yf7QjZsp4Z1hWus2+RirQC2qTYtzfJouUslaDzjUgFwRJbDOBEPfpgdDjOZ+uAjnk41qg=="],
+    "@fastify/compress": ["@fastify/compress@9.4.3", "", { "dependencies": { "@fastify/accept-negotiator": "^2.0.0", "fastify-plugin": "^6.0.0", "mime-db": "^1.52.0" } }, "sha512-Il7KYWbcEKsVtJFcMoJHpaROWHdVxXedgoHROBXk+dfmfWcT2sr9X68nzj/x78hfk/Y8p0iSEUwX9XHy6/oeOg=="],
 
     "@fastify/deepmerge": ["@fastify/deepmerge@3.2.4", "", {}, "sha512-kc8GQq5gX9RRhw0rov3DMrN8wS8yRlxJRdDzsYwwdBV/wazuVgc/1K7CKL90tlvu3RlHan6Y0R0aE3nJtBz2eQ=="],
 
@@ -119,7 +119,7 @@
 
     "pino-std-serializers": ["pino-std-serializers@7.1.0", "", {}, "sha512-BndPH67/JxGExRgiX1dX0w1FvZck5Wa4aal9198SrRhZjH3GxKQUKIBnYJTdj2HDN3UQAS06HlfcSbQj2OHmaw=="],
 
-    "postgres": ["postgres@4.3.0", "", {}, "sha512-szNqTXEd4J7oYteLv420B2uDz1dVciUuS15aLjiJUdLma3vRpgxXJgX6cbYiAK8BfLmSwhhdnqe8xgC5Dsuy2w=="],
+    "postgres": ["postgres@4.4.0", "", {}, "sha512-OR7jbRWqjJO0XIKDPkNF7la2bG0ANYGYsrdOsU/CuaPmU+ACp8KsUrlrRlXA6BghcImnLswCI3NZABcdguKs6w=="],
 
     "prettier": ["prettier@3.10.3", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA=="],
 
